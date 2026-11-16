@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: local("Vazirmatn");
+  font-display: swap;
+}
+
+:root {
+  font-family: Vazirmatn, Tahoma, Arial, sans-serif;
+  color: #0f172a;
+  background: #f8fafc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, textarea { font: inherit; }
+button:not(:disabled) { cursor: pointer; }
+
+.field {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid #cbd5e1;
+  background: white;
+  padding: 0.9rem 3rem 0.9rem 1rem;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.field:focus {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 4px rgb(20 184 166 / 0.12);
+}
+
+.choice-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: white;
+  padding: 0.55rem 0.9rem;
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: border-color 150ms, background 150ms, color 150ms;
+}
+
+.choice-chip:hover { border-color: #5eead4; }
+.choice-chip-active { border-color: #0d9488; background: #f0fdfa; color: #115e59; }
+
+.child-world {
+  background:
+    radial-gradient(circle at 12% 18%, rgb(254 240 138 / 0.65) 0 5rem, transparent 5.1rem),
+    radial-gradient(circle at 88% 25%, rgb(165 243 252 / 0.75) 0 7rem, transparent 7.1rem),
+    linear-gradient(160deg, #ecfeff 0%, #f0fdfa 48%, #fff7ed 100%);
+}
+
+.child-cloud {
+  position: absolute;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.65);
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.child-cloud-one {
+  top: 12%;
+  right: 3%;
+  width: 9rem;
+  height: 3.2rem;
+}
+
+.child-cloud-two {
+  bottom: 18%;
+  left: 1%;
+  width: 12rem;
+  height: 4rem;
+}
+
+.mood-card {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.story-card {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.story-night {
+  background:
+    radial-gradient(circle at 25% 30%, rgb(253 230 138 / 0.92) 0 3.5rem, transparent 3.6rem),
+    radial-gradient(circle at 78% 72%, rgb(251 191 36 / 0.2) 0 5rem, transparent 8rem),
+    linear-gradient(155deg, #172554 0%, #312e81 50%, #164e63 100%);
+}
+
+.story-night::before,
+.story-night::after {
+  content: "✦  ·  ✧  ·  ✦";
+  position: absolute;
+  color: rgb(255 255 255 / 0.72);
+  font-size: 1.35rem;
+  letter-spacing: 1.4rem;
+}
+
+.story-night::before { top: 1.5rem; right: 8%; }
+.story-night::after { bottom: 1.5rem; left: 5%; }
+.story-moon { position: absolute; top: 1.15rem; left: 1.5rem; font-size: 3.5rem; }
+.story-lantern { margin-right: -1rem; font-size: 4rem; filter: drop-shadow(0 0 1.25rem rgb(251 191 36 / 0.75)); }
+
+.story-player {
+  background:
+    radial-gradient(circle at 18% 16%, rgb(253 230 138 / 0.12) 0 5rem, transparent 5.2rem),
+    radial-gradient(circle at 85% 35%, rgb(34 211 238 / 0.1) 0 8rem, transparent 8.2rem),
+    linear-gradient(160deg, #172554 0%, #312e81 52%, #164e63 100%);
+}
+
+.story-scene-card { box-shadow: 0 2rem 5rem rgb(2 6 23 / 0.35); }
+.story-scene-emoji { font-size: clamp(5rem, 14vw, 8rem); filter: drop-shadow(0 1rem 1.5rem rgb(2 6 23 / 0.25)); }
+
+@keyframes story-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-0.35rem) scale(1.04); }
+}
+
+.story-breathe { animation: story-breathe 3s ease-in-out infinite; }
+
+.response-world {
+  background:
+    radial-gradient(circle at 14% 14%, rgb(254 240 138 / 0.72) 0 5rem, transparent 5.2rem),
+    radial-gradient(circle at 88% 30%, rgb(196 181 253 / 0.52) 0 7rem, transparent 7.2rem),
+    linear-gradient(155deg, #ecfeff 0%, #f0fdfa 48%, #fff7ed 100%);
+}
+
+.response-choice {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.writing-pad {
+  background-color: #fffef6;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 2.65rem, rgb(14 116 144 / 0.14) 2.7rem);
+  line-height: 2.7rem;
+}
